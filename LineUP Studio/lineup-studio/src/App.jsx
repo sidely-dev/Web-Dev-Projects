@@ -118,12 +118,16 @@ export default function App(){
 
 
     //CALCUALATE TACTICAL FROM PLAYER POSITIONS
-    const unitCounts = selectedFormation.split('-').map(Number);
+    const unitCounts = selectedFormation
+        .split('-')
+        .map((num) => parseInt(num, 10))
+        .filter((num) => !isNaN(num));
+
     let cursor= 1; //Skips goalkepper
     const unitLinesData =unitCounts.map((count, idx) => {
-        const group = players.slice(group, count + count);
+        const group = players.slice(cursor, cursor + count);
         cursor += count;
-        const avgX = group.length ? group.reduce((sum, p) => sum + p.x, 0) / length : 0;
+        const avgX = group.length ? players.reduce((sum, p) => sum + p.x, 0) / length : 0;
         const labels = ['DENFENSIVE LINE', 'MIDLFIELD LINE', 'ATTACKING MID', 'ATTACKING LINE'];
         const label = unitCounts.length === 3 ? ['DENFENSIVE LINE', 'MIDLFIELD LINE', 'ATTACKING LINE'][idx] : labels[idx] || `LINE ${idx + 1}`;
         return { label, x: avgX};
@@ -309,22 +313,17 @@ return (
                     {/* 3. FORMATION UNIT LINES */}
                     {overlays.unitLines && (
                         <g pointerEvents="none">
-                            {[
-                                { label: 'DEFENSIVE LINE', x: defenseX },
-                                { label: 'MIDFIELD LINE', x: midfieldX },
-                                { label: 'ATTACKING LINE', x: attackX },
-                            ].map((unit) => (
+                            {unitLinesData.map((unit) => (
                                 <g key={unit.label}>
                                     <line
-                                        x1={unit.x}
-                                        y1="25"
-                                        x2={unit.x}
-                                        y2="655"
-                                        stroke="#69f0ae"
-                                        strokeWidth="3"
-                                        strokeDasharray="10 6"
+                                    x1={unit.x}
+                                    y1="25"
+                                    x2={unit.x}
+                                    y2="655"
+                                    stroke="#69f0ae"
+                                    strokeWidth="3"
+                                    strokeDasharray="10 6"
                                     />
-
                                     <text
                                         x={unit.x}
                                         y="45"
