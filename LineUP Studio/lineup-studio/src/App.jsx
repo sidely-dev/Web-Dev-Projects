@@ -135,6 +135,10 @@ export default function App(){
 
     })
 
+    const defenseX = unitLinesData[0]?.x ?? 250;
+    const midfieldX = unitLinesData[1]?.x ?? 525;
+    const attackX = unitLinesData[unitLinesData.length - 1]?.x ?? 800;
+    
 
 
     //HANDLE CLICKING ON THE PITCH GRASS
