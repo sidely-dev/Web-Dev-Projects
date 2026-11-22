@@ -118,27 +118,38 @@ export default function App(){
 
 
     //CALCUALATE TACTICAL FROM PLAYER POSITIONS
-    const unitCounts = selectedFormation
+    // Safely split formation string (fallback to if anything unexpected happens)
+    const parsedCounts = String(selectedFormation || '4-3-3')
         .split('-')
-        .map((num) => parseInt(num, 10))
-        .filter((num) => !isNaN(num));
+        .map(Number)
+        .filter((n) => n > 0);
 
-    let cursor= 1; //Skips goalkepper
-    const unitLinesData =unitCounts.map((count, idx) => {
-        const group = players.slice(cursor, cursor + count);
-        cursor += count;
-        const avgX = group.length ? players.reduce((sum, p) => sum + p.x, 0) / length : 0;
-        const labels = ['DENFENSIVE LINE', 'MIDLFIELD LINE', 'ATTACKING MID', 'ATTACKING LINE'];
-        const label = unitCounts.length === 3 ? ['DENFENSIVE LINE', 'MIDLFIELD LINE', 'ATTACKING LINE'][idx] : labels[idx] || `LINE ${idx + 1}`;
-        return { label, x: avgX};
+    const unitCounts = parsedCounts.length > 0 ? parsedCounts :[4,3,3];
 
+    let cursor = 1; // Skip goalkeeper at index 0
+    const unitLinesData = unitCounts.map((count, idx) => {
+    const group = (players || []).slice(cursor, cursor + count);
+    cursor += count;
 
-    })
+    const rawAvg =
+        group.length > 0
+        ? group.reduce((sum, p) => sum + (Number(p.x) || 0), 0) / group.length
+        : 525;
+
+    // Guarantee x is always a finite number (never Infinity or NaN)
+    const safeX = Number.isFinite(rawAvg) ? rawAvg : 525;
+
+    const labels = ['DEFENSIVE LINE', 'MIDFIELD LINE', 'ATTACKING LINE'];
+    return {
+        label: labels[idx] || `LINE ${idx + 1}`,
+        x: safeX,
+    };
+    });
 
     const defenseX = unitLinesData[0]?.x ?? 250;
     const midfieldX = unitLinesData[1]?.x ?? 525;
     const attackX = unitLinesData[unitLinesData.length - 1]?.x ?? 800;
-    
+
 
 
     //HANDLE CLICKING ON THE PITCH GRASS
