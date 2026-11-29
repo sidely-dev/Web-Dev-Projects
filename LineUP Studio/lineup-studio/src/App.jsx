@@ -318,37 +318,6 @@ return (
                         </g>
                     )}
 
-                    {/* 2. BETWEEN-THE-LINES POCKETS */}
-                    {overlays.betweenLines && (
-                        <g pointerEvents="none">
-                            <rect
-                                x={Math.min(defenseX, midfieldX) + 22}
-                                y="45"
-                                width={Math.max(
-                                    10,
-                                    Math.abs(midfieldX - defenseX) - 44
-                                )}
-                                height="590"
-                                rx="8"
-                                fill="rgba(171, 71, 188, 0.22)"
-                                stroke="#ce93d8"
-                                strokeWidth="1.5"
-                                strokeDasharray="5 5"
-                            />
-
-                            <rect
-                                x={Math.min(midfieldX, attackX) + 22}
-                                y="45"
-                                width={Math.max(
-                                    10,
-                                    Math.abs(attackX - midfieldX) - 44
-                                )}
-                                height="590" rx="8" fill="rgba(171, 71, 188, 0.22)" stroke="#ce93d8" strokeWidth="1.5"
-                                strokeDasharray="5 5"
-                            />
-                        </g>
-                    )}
-
                     {/* 3. FORMATION UNIT LINES */}
                     {overlays.unitLines && (
                         <g pointerEvents="none">
@@ -424,7 +393,7 @@ return (
                     </g>
 
                     {/* 6. PLAYER TOKENS */}
-                    {(players || []).map((player) => (
+                    {(oppPlayers || []).map((player) => (
                         <PlayerToken
                             key={player.id}
                             number={player.number}
