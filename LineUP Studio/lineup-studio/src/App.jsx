@@ -185,8 +185,12 @@ export default function App(){
 
         //Update Dragged Player Position
         if(draggedPlayerID !== null){
-            setPlayers((prevPlayers) => prevPlayers.map((player) => 
-                player.id === draggedPlayerID ? { ...player, x: coords.x, y: coords.y} : player));
+            if(draggedPlayerID >= 100){
+                prev.map((p) => (p.id === draggedPlayerID ? { ...p, x: coords.x, y: coords.y } : p));
+            }else{
+                setPlayers((prev) => prev.map((p) => (p.id === draggedPlayerID ? { ...p, x: coords.x, y:coords.y} : p)));
+            }
+            
             return;
         }
 
