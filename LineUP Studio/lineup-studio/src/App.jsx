@@ -41,7 +41,7 @@ const oppositionBaseSquad = [
 
 
 //Function that attaches formation coordinates to all players
-function applyFormation(squad, formationName){
+function applyFormation(squad, formationName, isAway=false){
     const positions = FORMATIONS[formationName];
 
     if(!positions){
@@ -51,8 +51,8 @@ function applyFormation(squad, formationName){
 
     return squad.map((player, index) => ({
         ...player, 
-        x: positions[index].x,
-        y: positions[index].y,
+        x: isAway ?  1050 - positions[index].x : positions[index].x,
+        y: isAway ? 680 - positions[index].y : positions[index].y,
     }));
 
 }
