@@ -1,13 +1,13 @@
 import React from 'react';
 
 export default function TacticalTools({
-    overlays = {}, onToggleOverlay, isDrawingPass, onToggleDrawPass, onClearArrows, arrowCount,
+    overlays = {}, onToggleOverlay, formation = [],oppFormation, onSelectedOppFomration,isDrawingPass, onToggleDrawPass, onClearArrows, arrowCount,
 }) {
     const overLayItems = [
         { key: 'delaunay', label: 'Triangles', icon: '△', color: '#06b6d4', desc: 'Passing network' },
         { key: 'halfSpaces', label: 'Half-Spaces', icon: '▯', color: '#f59e0b', desc: 'Inside Vertical Channels' },
         { key: 'unitLines', label: 'Formation Lines', icon: '||', color: '#10b981', desc: 'DEF | MID | ATT' },
-        { key: 'betweenLines', label: 'Between the Lines', icon: '◈', color: '#a855f7', desc: 'No. 10 receiving pockets' },
+        { key: 'betweenLines', label: 'Opposition XI', icon: '⚔', color: '#a855f7', desc: 'Defending block & press' },
     ];
 
     return (
@@ -70,7 +70,22 @@ export default function TacticalTools({
                         Oppostion Shape
                     </span>
 
-                    <div></div>
+                    <div
+                        style={{ display: 'grid', gridTemplateColumns: 'repeat(3, fr)', gap: '6px'}}
+                        {formations.map((fName) => (
+                            <button
+                                key={fName}
+                                type='button'
+                                onClick={() => onSelectedOppFomration(fName)}
+                                style={{
+                                    padding: '6px', borderRadius: '6px', border: 'none', backgroundColor:  oppFormation === fName ?  '#3b82f6' : '#1e293b',
+                                    color: oppFormation === fName ?  '#ffffff' : '#94a3b8', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
+                                }}
+                            >{fName}</button>
+                        ))}
+                    >
+
+                    </div>
                 </div>
             )}
 
