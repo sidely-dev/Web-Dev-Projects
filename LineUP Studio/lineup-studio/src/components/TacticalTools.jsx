@@ -7,7 +7,7 @@ export default function TacticalTools({
         { key: 'delaunay', label: 'Triangles', icon: '△', color: '#06b6d4', desc: 'Passing network' },
         { key: 'halfSpaces', label: 'Half-Spaces', icon: '▯', color: '#f59e0b', desc: 'Inside Vertical Channels' },
         { key: 'unitLines', label: 'Formation Lines', icon: '||', color: '#10b981', desc: 'DEF | MID | ATT' },
-        { key: 'betweenLines', label: 'Opposition XI', icon: '⚔', color: '#a855f7', desc: 'Defending block & press' },
+        { key: 'opposition', label: 'Opposition XI', icon: '⚔', color: '#a855f7', desc: 'Defending block & press' },
     ];
 
     return (

@@ -41,7 +41,7 @@ const oppositionBaseSquad = [
 
 
 //Function that attaches formation coordinates to all players
-function applyFormation(squad, formationName, isAway=false){
+function applyFormation(squad, formationName, isAway = false){
     const positions = FORMATIONS[formationName];
 
     if(!positions){
@@ -393,23 +393,25 @@ return (
                     </g>
 
                     {/* 6. PLAYER TOKENS */}
-                    {(oppPlayers || []).map((player) => (
-                        <PlayerToken
-                            key={player.id}
-                            number={player.number}
-                            name={player.name}
-                            x={player.x}
-                            y={player.y}
-                            color={player.color}
-                            isDragging={draggedPlayerID === player.id}
-                            onPointerDown={(e) => {
-                                if (isDrawingPass) return;
+                    {overlays.opposition && 
+                        (oppPlayers || []).map((player) => (
+                            <PlayerToken
+                                key={player.id}
+                                number={player.number}
+                                name={player.name}
+                                x={player.x}
+                                y={player.y}
+                                color={player.color}
+                                isDragging={draggedPlayerID === player.id}
+                                onPointerDown={(e) => {
+                                    if (isDrawingPass) return;
 
-                                e.stopPropagation();
-                                setDraggedPlayerID(player.id);
-                            }}
-                        />
-                    ))}
+                                    e.stopPropagation();
+                                    setDraggedPlayerID(player.id);
+                                }}
+                            />
+                        ))}
+                    
                 </Pitch>
             </section>
 
