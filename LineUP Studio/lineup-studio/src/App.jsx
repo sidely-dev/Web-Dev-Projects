@@ -244,7 +244,7 @@ return (
 
                 <button
                     type="button"
-                    onClick={() => handleFormationChange(selectedFormation)}
+                    onClick={() => {handleFormationChange(selectedFormation); handleOppFormationChange(oppFormation);}}
                     style={{
                         padding: '7px 14px', borderRadius: '8px', border: '1px solid #334155', backgroundColor: '#0f172a',
                         color: '#e2e8f0', fontSize: '12px', fontWeight: '600', cursor: 'pointer',
