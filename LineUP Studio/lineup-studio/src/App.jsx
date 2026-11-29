@@ -424,7 +424,10 @@ return (
                 <TacticalTools
                     overlays={overlays}
                     onToggleOverlay={toggleOverlay}
+                    oppFormation={oppFormation}
+                    onSelectedOppFomration={handleOppFormationChange}
                     isDrawingPass={isDrawingPass}
+                    formations={Object.keys(FORMATIONS)}
                     onToggleDrawPass={() =>
                         setIsDrawingPass((prev) => !prev)
                     }
