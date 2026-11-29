@@ -61,6 +61,19 @@ export default function TacticalTools({
                 </div>
             </div>
 
+            {/*OPPOSTION CONTROLLER SWITCH */}
+            {overlays.opposition && (
+                <div
+                    style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', backgroundColor: '#0f172a', border: '1px solid #1d4ed8'}}
+                >
+                    <span className='section-label' style={{ color: '#60a5fa', marginBottom: '6px'}}>
+                        Oppostion Shape
+                    </span>
+
+                    <div></div>
+                </div>
+            )}
+
             {/*Drawing Tools */}
             <div>
                 <span className='section-label'> Drawings</span>
