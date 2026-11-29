@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default function TacticalTools({
-    overlays = {}, onToggleOverlay, formations = [],oppFormation, onSelectedOppFomration,isDrawingPass, onToggleDrawPass, onClearArrows, arrowCount,
+    overlays = {}, onToggleOverlay, formations = [],oppFormation, onSelectOppFormation,isDrawingPass, onToggleDrawPass, onClearArrows, arrowCount,
 }) {
     const overLayItems = [
         { key: 'delaunay', label: 'Triangles', icon: '△', color: '#06b6d4', desc: 'Passing network' },
@@ -71,21 +71,22 @@ export default function TacticalTools({
                     </span>
 
                     <div
-                        style={{ display: 'grid', gridTemplateColumns: 'repeat(3, fr)', gap: '6px'}}
+                        style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}
+                    >
                         {formations.map((fName) => (
                             <button
-                                key={fName}
-                                type='button'
-                                onClick={() => onSelectedOppFomration(fName)}
-                                style={{
-                                    padding: '6px', borderRadius: '6px', border: 'none', backgroundColor:  oppFormation === fName ?  '#3b82f6' : '#1e293b',
-                                    color: oppFormation === fName ?  '#ffffff' : '#94a3b8', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
-                                }}
-                            >{fName}</button>
+                            key={fName}
+                            type="button"
+                            onClick={() => onSelectOppFormation(fName)}
+                            style={{
+                                padding: '6px', borderRadius: '6px', border: 'none', backgroundColor: oppFormation === fName ? '#3b82f6' : '#1e293b',
+                                color: oppFormation === fName ? '#ffffff' : '#94a3b8', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
+                            }}
+                            >
+                            {fName}
+                            </button>
                         ))}
-                    >
-
-                    </div>
+                        </div>
                 </div>
             )}
 
