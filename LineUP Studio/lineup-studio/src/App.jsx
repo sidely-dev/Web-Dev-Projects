@@ -73,7 +73,7 @@ export default function App(){
         delaunay: false,
         halfSpaces: false,
         unitLines: false,
-        betweenLines: false,
+        opposition: false,
     });
 
     //LINE BREAKING PASS ARROW STATE
@@ -86,6 +86,10 @@ export default function App(){
 
     }
 
+    function handleOppFormationChange(newFormation){
+        setOppFomration(newFormation);
+        setOppPlayers((prev) => applyFormation( prev || oppositionBaseSquad, newFormation, true));
+    }
 
     //Switch Formation & Reset Players to new Formation coordinates
     function handleFormationChange(newFormation){
