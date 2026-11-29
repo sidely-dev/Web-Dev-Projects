@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default function TacticalTools({
-    overlays = {}, onToggleOverlay, formation = [],oppFormation, onSelectedOppFomration,isDrawingPass, onToggleDrawPass, onClearArrows, arrowCount,
+    overlays = {}, onToggleOverlay, formations = [],oppFormation, onSelectedOppFomration,isDrawingPass, onToggleDrawPass, onClearArrows, arrowCount,
 }) {
     const overLayItems = [
         { key: 'delaunay', label: 'Triangles', icon: '△', color: '#06b6d4', desc: 'Passing network' },

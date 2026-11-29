@@ -25,6 +25,21 @@ const baseSquad = [
     
 ];
 
+const oppositionBaseSquad = [
+  { id: 101, number: 1, name: 'Courtois', color: '#7c3aed' }, // Opp GK
+  { id: 102, number: 2, name: 'Carvajal', color: '#2563eb' },
+  { id: 103, number: 4, name: 'Rudiger', color: '#2563eb' },
+  { id: 104, number: 3, name: 'Militao', color: '#2563eb' },
+  { id: 105, number: 23, name: 'Mendy', color: '#2563eb' },
+  { id: 106, number: 8, name: 'Valverde', color: '#2563eb' },
+  { id: 107, number: 14, name: 'Tchouameni', color: '#2563eb' },
+  { id: 108, number: 5, name: 'Bellingham', color: '#2563eb' },
+  { id: 109, number: 11, name: 'Rodrygo', color: '#2563eb' },
+  { id: 110, number: 9, name: 'Endrick', color: '#2563eb' },
+  { id: 111, number: 7, name: 'Vini Jr', color: '#2563eb' },
+];
+
+
 //Function that attaches formation coordinates to all players
 function applyFormation(squad, formationName){
     const positions = FORMATIONS[formationName];
