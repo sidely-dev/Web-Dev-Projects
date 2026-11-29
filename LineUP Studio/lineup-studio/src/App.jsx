@@ -65,7 +65,8 @@ export default function App(){
     const [players, setPlayers] = useState(() => applyFormation(baseSquad, '4-3-3'));
     const [draggedPlayerID, setDraggedPlayerID] = useState(null);
     const svgRef = useRef(null);
-
+    const [oppFormation, setOppFomration] = useState('4-4-2');
+    const [oppPlayers, setOppPlayers] = useState(() => applyFormation(oppositionBaseSquad, '4-4-2', true));
 
     //Tactical Overlays Toggles
     const [overlays, setOverlays] = useState({
