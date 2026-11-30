@@ -186,9 +186,14 @@ export default function App(){
         //Update Dragged Player Position
         if(draggedPlayerID !== null){
             if(draggedPlayerID >= 100){
-                prev.map((p) => (p.id === draggedPlayerID ? { ...p, x: coords.x, y: coords.y } : p));
+                setOppPlayers((prev) => 
+                    prev.map((p) => (p.id === draggedPlayerID ? { ...p, x: coords.x, y: coords.y } : p))
+                );
+                
             }else{
-                setPlayers((prev) => prev.map((p) => (p.id === draggedPlayerID ? { ...p, x: coords.x, y:coords.y} : p)));
+                setPlayers((prev) => 
+                    prev.map((p) => (p.id === draggedPlayerID ? { ...p, x: coords.x, y:coords.y} : p))
+                );
             }
             
             return;
@@ -393,6 +398,25 @@ return (
                     </g>
 
                     {/* 6. PLAYER TOKENS */}
+                    {/* 6. HOME PLAYER TOKENS */}
+                    {(players || []).map((player) => (
+                        <PlayerToken
+                            key={player.id}
+                            number={player.number}
+                            name={player.name}
+                            x={player.x}
+                            y={player.y}
+                            color={player.color}
+                            isDragging={draggedPlayerID === player.id}
+                            onPointerDown={(e) => {
+                                if (isDrawingPass) return;
+                                e.stopPropagation();
+                                setDraggedPlayerID(player.id);
+                            }}
+                        />
+                    ))}
+
+                    {/*Opposition Team*/}
                     {overlays.opposition && 
                         (oppPlayers || []).map((player) => (
                             <PlayerToken
