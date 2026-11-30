@@ -451,7 +451,7 @@ return (
                     overlays={overlays}
                     onToggleOverlay={toggleOverlay}
                     oppFormation={oppFormation}
-                    onSelectedOppFomration={handleOppFormationChange}
+                    onSelectOppFomration={handleOppFormationChange}
                     isDrawingPass={isDrawingPass}
                     formations={Object.keys(FORMATIONS)}
                     onToggleDrawPass={() =>
