@@ -186,9 +186,15 @@ export default function App(){
 
     //HANDLE CLICKING ON THE PITCH GRASS
     function handlePitchPointerDown(e){
-        if(!isDrawingPass) return;
+        if(activeTool === 'none') return;
         const coords = getPitchCoordinate(e);
-        setDraftArrow({ x1: coords.x, y1: coords.y, x2: coords.x, y2: coords.y});
+        if(active === 'pass'){
+            setDraftArrow({ x1: coords.x, y1: coords.y, x2: coords.x, y2: coords.y});
+        }else if(activeTool === 'zoneRed' || activeTool === 'zoneYellow'){
+            const color = activeTool === 'zoneRed' ? '#ef4444' : '#facc15';
+            setDraftZone({ cx: coords.x, cy: coords.y, r: 10, color})
+        }
+        
 
     }
 
