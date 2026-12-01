@@ -498,6 +498,25 @@ return (
                                 }}
                             />
                         ))}
+                        {/* 8. DRAGGABLE MATCH BALL */}
+                        {overlays.ball && (
+                            <g
+                                transform={`translate(${ballPos.x}, ${ballPos.y})`}
+                                onPointerDown={(e) => {
+                                    if (activeTool !== 'none') return;
+                                    e.stopPropagation();
+                                    setIsDraggingBall(true);
+                                }}
+                                style={{ cursor: isDraggingBall ? 'grabbing' : 'grab' }}
+                            >
+                                {/* Subtle drop shadow under the ball */}
+                                <circle cx="2" cy="4" r="11" fill="rgba(0, 0, 0, 0.45)" />
+                                {/* White football base */}
+                                <circle cx="0" cy="0" r="11" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+                                {/* Classic center pentagon pattern */}
+                                <polygon points="0,-5 4.8,-1.5 3,4 -3,4 -4.8,-1.5" fill="#0f172a" />
+                            </g>
+                        )}
                     
                 </Pitch>
             </section>
