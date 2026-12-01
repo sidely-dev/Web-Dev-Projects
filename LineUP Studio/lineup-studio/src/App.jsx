@@ -358,6 +358,7 @@ return (
                         </g>
                     )}
 
+
                     {/* 3. FORMATION UNIT LINES */}
                     {overlays.unitLines && (
                         <g pointerEvents="none">
@@ -401,6 +402,33 @@ return (
                             ))}
                         </g>
                     )}
+
+                    {/* 4B. DASHED SPACE HIGHLIGHT CIRCLES */}
+                    <g pointerEvents="none">
+                        {(spaceZones || []).map((zone) => (
+                            <circle
+                                key={zone.id}
+                                cx={zone.cx}
+                                cy={zone.cy}
+                                r={zone.r}
+                                fill={zone.color === '#ef4444' ? 'rgba(239, 68, 68, 0.14)' : 'rgba(250, 204, 21, 0.14)'}
+                                stroke={zone.color}
+                                strokeWidth="3"
+                                strokeDasharray="8 6"
+                            />
+                        ))}
+                        {draftZone && (
+                            <circle
+                                cx={draftZone.cx}
+                                cy={draftZone.cy}
+                                r={draftZone.r}
+                                fill={draftZone.color === '#ef4444' ? 'rgba(239, 68, 68, 0.18)' : 'rgba(250, 204, 21, 0.18)'}
+                                stroke={draftZone.color}
+                                strokeWidth="3"
+                                strokeDasharray="8 6"
+                            />
+                        )}
+                    </g>
 
                     {/* 5. PASS ARROWS */}
                     <g pointerEvents="none">
