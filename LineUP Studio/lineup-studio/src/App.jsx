@@ -74,12 +74,24 @@ export default function App(){
         halfSpaces: false,
         unitLines: false,
         opposition: false,
+        ball: true,
     });
 
     //LINE BREAKING PASS ARROW STATE
-    const [isDrawingPass, setIsDrawingPass] = useState(false);
     const [passArrows, setPassArrows] = useState([]);
     const [draftArrow, setDraftArrow] = useState(null);
+
+    //Active drawing tool
+    const [activeTool, setActiveTool] = useState('none');
+
+    //Dashed Space Highlights
+    const [spaceZones, setSpaceZones] = useState([]);
+    const [draftZone, setDraftZone] = useState(null);
+
+    //Draggable Ball
+    const [ballPosition, setBallPosition] = useState({x: 525, y: 340});
+    const [isDraggingBall, setIsDraggingBall] = useState(false);
+
 
     function toggleOverlay(key){
         setOverlays((prev) => ({...prev, [key]: !prev[key]}));
