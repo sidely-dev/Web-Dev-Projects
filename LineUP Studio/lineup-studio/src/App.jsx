@@ -132,6 +132,7 @@ export default function App(){
 
     function handlePointerUp(){
         setDraggedPlayerID(null);
+        setIsDraggingBall(false);
 
         if(draftArrow !== null){
             //Only save arrow if dragged aleast 20 UNITS.
@@ -141,7 +142,13 @@ export default function App(){
                 setPassArrows((prev) => [...prev ,{ ...draftArrow, id: Date.now()}])
             }
         }
+        if(draftZone !== null){
+            if( draftZone.r >= 20){
+                setSpaceZones((prev) => [...(prev || []), { ...draftZone, id: Date.now() }]);
+            }
+        }
         setDraftArrow(null);
+        setDraftZone(null); 
     }
 
     //CALCULATE DELAUNCY TRIANGLE FOR OUTFIELD PLAYERS (GOALKEEPER IS INDEX 0)
@@ -201,6 +208,12 @@ export default function App(){
     function handlePointerMove(e){
         const coords = getPitchCoordinate(e);
 
+        //Dragging MAtch Ball
+        if(isDraggingBall){
+            setBallPosition({ x: coords.x, y: coords.y});
+            return;
+        }
+
         //Update Dragged Player Position
         if(draggedPlayerID !== null){
             if(draggedPlayerID >= 100){
@@ -222,7 +235,11 @@ export default function App(){
             setDraftArrow((prev) => ({ ...prev, x2: coords.x, y2: coords.y }));
         }
 
-
+        //Resizing Draft Zone
+        if(draftZone !== null){
+            const radius = Math.hypot(coords.x - draftZone.cx, coords.y - draftZone.cy);
+            setDraftZone((prev) => ({ ...prev, r: Math.max(15, radius) }));
+        }
 
     }
 
