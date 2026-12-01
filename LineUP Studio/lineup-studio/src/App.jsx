@@ -534,14 +534,14 @@ return (
                     onToggleOverlay={toggleOverlay}
                     oppFormation={oppFormation}
                     onSelectOppFormation={handleOppFormationChange}
-                    isDrawingPass={isDrawingPass}
+                    activeTool={activeTool}
+                    onSelectTool={setActiveTool}
                     formations={Object.keys(FORMATIONS)}
-                    onToggleDrawPass={() =>
-                        setIsDrawingPass((prev) => !prev)
-                    }
-                    onClearArrows={() => setPassArrows([])}
-                    arrowCount={passArrows?.length || 0}
-                />
+                    onClearDrawings={() => {
+                        setPassArrows([]);
+                        setSpaceZones([]);
+                    }}
+                    drawingCount={(passArrows?.length || 0) + (spaceZones?.length || 0)}                />
             </aside>
         </main>
 
