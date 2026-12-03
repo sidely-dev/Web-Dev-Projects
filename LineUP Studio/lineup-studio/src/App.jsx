@@ -309,9 +309,7 @@ return (
                         Tactical Pitch View
                     </span>
 
-                    <span style={{ fontSize: '11px', color: '#94a3b8' }}>
-                        {isDrawingPass ? 'Click & drag on grass to draw pass' : 'Drag any player token to adjust shape'}
-                    </span>
+
                 </div>
 
                 <Pitch
@@ -501,7 +499,7 @@ return (
                         {/* 8. DRAGGABLE MATCH BALL */}
                         {overlays.ball && (
                             <g
-                                transform={`translate(${ballPos.x}, ${ballPos.y})`}
+                                transform={`translate(${ballPosition.x}, ${ballPosition.y})`}
                                 onPointerDown={(e) => {
                                     if (activeTool !== 'none') return;
                                     e.stopPropagation();
