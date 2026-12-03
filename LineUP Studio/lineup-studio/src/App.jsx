@@ -195,7 +195,7 @@ export default function App(){
     function handlePitchPointerDown(e){
         if(activeTool === 'none') return;
         const coords = getPitchCoordinate(e);
-        if(active === 'pass'){
+        if(activeTool === 'pass'){
             setDraftArrow({ x1: coords.x, y1: coords.y, x2: coords.x, y2: coords.y});
         }else if(activeTool === 'zoneRed' || activeTool === 'zoneYellow'){
             const color = activeTool === 'zoneRed' ? '#ef4444' : '#facc15';
