@@ -3,6 +3,8 @@ import Pitch from './components/Pitch.jsx';
 import PlayerToken from './components/PlayerToken.jsx';
 import FormationSelector  from './components/FormationSelector.jsx';
 import TacticalTools from './components/TacticalTools.jsx';
+import PlayerInspectors from './components/PlayerInspectors.jsx';
+import { KITS_PRESETS } from './data/kits.jsx';
 import { FORMATIONS } from './data/formations.js';
 import { calculateDelaunayTriangles } from './utils/geometry.js';
 import './index.css';
@@ -67,6 +69,10 @@ export default function App(){
     const svgRef = useRef(null);
     const [oppFormation, setOppFomration] = useState('4-4-2');
     const [oppPlayers, setOppPlayers] = useState(() => applyFormation(oppositionBaseSquad, '4-4-2', true));
+    const [homeKits, setHomeKits] =useState(KITS_PRESETS[0]);
+    const [oppKits, setOppKits] = useState(KITS_PRESETS[1]);
+    const gkKits = KITS_PRESETS.find((k) => k.id === 'gk-volt');
+    const [selectedPlayerId, setSelectedPlayerId] = useState(null);
 
     //Tactical Overlays Toggles
     const [overlays, setOverlays] = useState({
@@ -111,6 +117,20 @@ export default function App(){
             return applyFormation(safeSquad, newFormation);
         });
         
+    }
+
+    function handleUpdatePlayer(id, updates){
+        if(id >=100){
+            setOppPlayers((prev) => prev.map((p) => (p.id === id ? {...p, ...updates } : p)));
+        }else{
+            setPlayers((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p));
+        }
+
+        const selectedPlayer =
+            players.find((p) => p.id === selectedPlayerId) ||
+            oppPlayers.find((p) => p.id === selectedPlayerId) ||
+            null;
+
     }
 
     //Convert Screen Cursor Coordinates into Svg Coordinates
@@ -467,8 +487,14 @@ return (
                             name={player.name}
                             x={player.x}
                             y={player.y}
+                            kit={index === 0 ? gkKit : homeKit}
+                            isSelected={selectedPlayerId === player.id}
                             color={player.color}
                             isDragging={draggedPlayerID === player.id}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedPlayerId(player.id);
+                            }}
                             onPointerDown={(e) => {
                                 if (isDrawingPass) return;
                                 e.stopPropagation();
