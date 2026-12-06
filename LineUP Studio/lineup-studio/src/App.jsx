@@ -496,7 +496,7 @@ return (
                                 setSelectedPlayerId(player.id);
                             }}
                             onPointerDown={(e) => {
-                                if (isDrawingPass) return;
+                                if (!activeTool === 'none') return;
                                 e.stopPropagation();
                                 setSelectedPlayerId(player.id);
                                 setDraggedPlayerID(player.id);
