@@ -516,7 +516,7 @@ return (
                                 color={player.color}
                                 isDragging={draggedPlayerID === player.id}
                                 onPointerDown={(e) => {
-                                    if (isDrawingPass) return;
+                                    if (!activeTool == 'none') return;
 
                                     e.stopPropagation();
                                     setDraggedPlayerID(player.id);
