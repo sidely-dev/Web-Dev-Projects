@@ -4,7 +4,7 @@ import PlayerToken from './components/PlayerToken.jsx';
 import FormationSelector  from './components/FormationSelector.jsx';
 import TacticalTools from './components/TacticalTools.jsx';
 import PlayerInspector from './components/PlayerInspector.jsx';
-import { KITS_PRESETS } from './data/kits.js';
+import { KIT_PRESETS } from './data/kits.js';
 import { FORMATIONS } from './data/formations.js';
 import { calculateDelaunayTriangles } from './utils/geometry.js';
 import './index.css';
@@ -69,9 +69,9 @@ export default function App(){
     const svgRef = useRef(null);
     const [oppFormation, setOppFomration] = useState('4-4-2');
     const [oppPlayers, setOppPlayers] = useState(() => applyFormation(oppositionBaseSquad, '4-4-2', true));
-    const [homeKits, setHomeKits] =useState(KITS_PRESETS[0]);
-    const [oppKits, setOppKits] = useState(KITS_PRESETS[1]);
-    const gkKits = KITS_PRESETS.find((k) => k.id === 'gk-volt');
+    const [homeKits, setHomeKits] =useState(KIT_PRESETS[0]);
+    const [oppKits, setOppKits] = useState(KIT_PRESETS[1]);
+    const gkKits = KIT_PRESETS.find((k) => k.id === 'gk-volt');
     const [selectedPlayerId, setSelectedPlayerId] = useState(null);
 
     //Tactical Overlays Toggles
