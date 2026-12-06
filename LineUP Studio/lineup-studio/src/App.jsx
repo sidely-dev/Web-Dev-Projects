@@ -480,7 +480,7 @@ return (
 
                     {/* 6. PLAYER TOKENS */}
                     {/* 6. HOME PLAYER TOKENS */}
-                    {(players || []).map((player) => (
+                    {(players || []).map((player, index) => (
                         <PlayerToken
                             key={player.id}
                             number={player.number}
