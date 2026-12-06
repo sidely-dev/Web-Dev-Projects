@@ -3,8 +3,8 @@ import Pitch from './components/Pitch.jsx';
 import PlayerToken from './components/PlayerToken.jsx';
 import FormationSelector  from './components/FormationSelector.jsx';
 import TacticalTools from './components/TacticalTools.jsx';
-import PlayerInspectors from './components/PlayerInspectors.jsx';
-import { KITS_PRESETS } from './data/kits.jsx';
+import PlayerInspector from './components/PlayerInspector.jsx';
+import { KITS_PRESETS } from './data/kits.js';
 import { FORMATIONS } from './data/formations.js';
 import { calculateDelaunayTriangles } from './utils/geometry.js';
 import './index.css';
@@ -123,7 +123,7 @@ export default function App(){
         if(id >=100){
             setOppPlayers((prev) => prev.map((p) => (p.id === id ? {...p, ...updates } : p)));
         }else{
-            setPlayers((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p));
+            setPlayers((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
         }
 
         const selectedPlayer =
@@ -487,7 +487,7 @@ return (
                             name={player.name}
                             x={player.x}
                             y={player.y}
-                            kit={index === 0 ? gkKit : homeKit}
+                            kit={index === 0 ? gkKits : homeKits}
                             isSelected={selectedPlayerId === player.id}
                             color={player.color}
                             isDragging={draggedPlayerID === player.id}
@@ -498,6 +498,7 @@ return (
                             onPointerDown={(e) => {
                                 if (isDrawingPass) return;
                                 e.stopPropagation();
+                                setSelectedPlayerId(player.id);
                                 setDraggedPlayerID(player.id);
                             }}
                         />
