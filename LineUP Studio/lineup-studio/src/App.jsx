@@ -553,6 +553,15 @@ return (
                     onSelectFormation={handleFormationChange}
                     formations={Object.keys(FORMATIONS)}
                 />
+                <PlayerInspector
+                    homeKit={homeKit}
+                    onChangeHomeKit={setHomeKit}
+                    oppKit={oppKit}
+                    onChangeOppKit={setOppKit}
+                    selectedPlayer={selectedPlayer}
+                    onUpdatePlayer={handleUpdatePlayer}
+                    onClosePlayer={() => setSelectedPlayerId(null)}
+                />
 
                 <TacticalTools
                     overlays={overlays}
