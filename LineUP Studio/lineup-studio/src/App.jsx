@@ -513,7 +513,9 @@ return (
                                 name={player.name}
                                 x={player.x}
                                 y={player.y}
-                                color={player.color}
+                                kit={player.isGK ? { primary: '#455a64', secondary: '#cfd8dc', pattern: 'solid' } : oppKits}
+                                color={player.isGK ? '#455a64' : oppKits.primary}
+
                                 isDragging={draggedPlayerID === player.id}
                                 onPointerDown={(e) => {
                                     if (!activeTool == 'none') return;
