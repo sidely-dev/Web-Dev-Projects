@@ -180,7 +180,13 @@ export default function App(){
         .map(Number)
         .filter((n) => n > 0);
 
-    const unitCounts = parsedCounts.length > 0 ? parsedCounts :[4,3,3];
+    const unitCounts = selectedFormation.split('-').map(Number);
+    const defEnd = 1 + unitCounts[0];
+    const midEnd = defEnd + unitCounts[1];
+
+    const defensePlayers = players.slice(1, defEnd);
+    const midfieldPlayers = players.slice(defEnd, midEnd);
+    const attackPlayers = players.slice(midEnd);
 
     let cursor = 1; // Skip goalkeeper at index 0
     const unitLinesData = unitCounts.map((count, idx) => {
@@ -189,22 +195,30 @@ export default function App(){
 
     const rawAvg =
         group.length > 0
-        ? group.reduce((sum, p) => sum + (Number(p.x) || 0), 0) / group.length
-        : 525;
+        ? group.reduce((sum, p) => sum + p.x, 0) / group.length : 0;
 
     // Guarantee x is always a finite number (never Infinity or NaN)
     const safeX = Number.isFinite(rawAvg) ? rawAvg : 525;
 
+    const sortedGroup = [...group].sort((a, b) => a.y - b.y);
+
+    const points = sortedGroup.map((p) => `${p.x},${p.y}`).join(' ');
+
     const labels = ['DEFENSIVE LINE', 'MIDFIELD LINE', 'ATTACKING LINE'];
+
     return {
         label: labels[idx] || `LINE ${idx + 1}`,
         x: safeX,
+        points, 
+        color: colors[idx]  || '#ffffff',
+        topPlayer: sortedGroup[0] || null,
     };
     });
 
-    const defenseX = unitLinesData[0]?.x ?? 250;
+    const defenseX = ;
     const midfieldX = unitLinesData[1]?.x ?? 525;
     const attackX = unitLinesData[unitLinesData.length - 1]?.x ?? 800;
+
 
     const selectedPlayer =
             players.find((p) => p.id === selectedPlayerId) ||
