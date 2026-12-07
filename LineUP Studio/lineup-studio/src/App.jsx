@@ -126,10 +126,7 @@ export default function App(){
             setPlayers((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
         }
 
-        const selectedPlayer =
-            players.find((p) => p.id === selectedPlayerId) ||
-            oppPlayers.find((p) => p.id === selectedPlayerId) ||
-            null;
+        
 
     }
 
@@ -209,7 +206,10 @@ export default function App(){
     const midfieldX = unitLinesData[1]?.x ?? 525;
     const attackX = unitLinesData[unitLinesData.length - 1]?.x ?? 800;
 
-
+    const selectedPlayer =
+            players.find((p) => p.id === selectedPlayerId) ||
+            oppPlayers.find((p) => p.id === selectedPlayerId) ||
+            null;
 
     //HANDLE CLICKING ON THE PITCH GRASS
     function handlePitchPointerDown(e){
@@ -554,10 +554,10 @@ return (
                     formations={Object.keys(FORMATIONS)}
                 />
                 <PlayerInspector
-                    homeKit={homeKit}
-                    onChangeHomeKit={setHomeKit}
-                    oppKit={oppKit}
-                    onChangeOppKit={setOppKit}
+                    homeKit={homeKits}
+                    onChangeHomeKit={setHomeKits}
+                    oppKit={oppKits}
+                    onChangeOppKit={setOppKits}
                     selectedPlayer={selectedPlayer}
                     onUpdatePlayer={handleUpdatePlayer}
                     onClosePlayer={() => setSelectedPlayerId(null)}
