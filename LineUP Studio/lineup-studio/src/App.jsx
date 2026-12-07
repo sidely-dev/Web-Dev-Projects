@@ -206,6 +206,8 @@ export default function App(){
 
     const labels = ['DEFENSIVE LINE', 'MIDFIELD LINE', 'ATTACKING LINE'];
 
+    const colors = ['#69f0ae', '#40c4ff', '#ffab40'];
+
     return {
         label: labels[idx] || `LINE ${idx + 1}`,
         x: safeX,
@@ -215,10 +217,22 @@ export default function App(){
     };
     });
 
-    const defenseX = ;
-    const midfieldX = unitLinesData[1]?.x ?? 525;
-    const attackX = unitLinesData[unitLinesData.length - 1]?.x ?? 800;
+    const defenseX = rawAvg(defensePlayers);
+    const midfieldX = rawAvg(midfieldPlayers);
+    const attackX = rawAvg(attackPlayers);
 
+    const buildUnitChain = (group) => [...group]
+        .sort((a, b) => a.y - b.y)
+        .map((p) => `${p.x},${p.y}}`)
+        .join(' ')
+        ;
+
+
+    const tacticalChains = [
+        { label: 'DEFENSE', points: buildUnitChain(defensePlayers), color: '#69f0ae', topPlayer: [...defensePlayers].sort((a, b) => a.y - b.y)[0]  },
+        { label: 'MIDFIELD', points: buildUnitChain(midfieldPlayers), color: '#40c4ff', topPlayer: [...midfieldPlayers].sort((a, b) => a.y - b.y)[0] },
+        { label: 'ATTACK', points: buildUnitChain(attackPlayers), color: '#ffab40', topPlayer: [...attackPlayers].sort((a, b) => a.y - b.y)[0] },
+    ];
 
     const selectedPlayer =
             players.find((p) => p.id === selectedPlayerId) ||
@@ -396,25 +410,38 @@ return (
                         <g pointerEvents="none">
                             {unitLinesData.map((unit) => (
                                 <g key={unit.label}>
-                                    <line
-                                    x1={unit.x}
-                                    y1="25"
-                                    x2={unit.x}
-                                    y2="655"
-                                    stroke="#69f0ae"
-                                    strokeWidth="3"
-                                    strokeDasharray="10 6"
-                                    />
-                                    <text
-                                        x={unit.x}
-                                        y="45"
-                                        textAnchor="middle"
-                                        fill="#69f0ae"
-                                        fontSize="11"
-                                        fontWeight="bold"
-                                    >
-                                        {unit.label}
-                                    </text>
+                                    {/* Outer glow for broadcast TV contrast */}
+                                        <polyline
+                                        points={unit.points}
+                                        fill="none"
+                                        stroke={unit.color}
+                                        strokeWidth="6"
+                                        strokeOpacity="0.25"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        />
+                                        <polyline
+                                            points={unit.points}
+                                            fill="none"
+                                            stroke={unit.color}
+                                            strokeWidth="3"
+                                            strokeDasharray="8 5"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            />
+                                        {unit.topPlayer && (
+                                        <text
+                                            x={unit.topPlayer.x}
+                                            y={unit.topPlayer.y - 32}
+                                            textAnchor="middle"
+                                            fill={unit.color}
+                                            fontSize="11"
+                                            fontWeight="bold"
+                                            letterSpacing="0.8"
+                                        >
+                                            {unit.label}
+                                        </text>
+                                        )}
                                 </g>
                             ))}
                         </g>
