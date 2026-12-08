@@ -91,3 +91,56 @@ function inCircumcircle(p, a, b, c) {
   const orient = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
   return orient > 0 ? det > 0 : det < 0;
 }
+
+export function findOpenSpace(points, count = 3){
+  const triangles = calculateDelaunayTriangles(points);
+  if(!triangles.length) return [];
+
+  const pockets = triangles.map((tri) => {const circle = getCircumcircle(tri[0], tri[1], tri[3]) 
+  return})
+  
+  .filter((c) => {
+    //Keep only pockets whose center sits comfortably inside the pitch touchlines
+    return(
+      c!== null && 
+      c.x >= 70 &&
+      c.x <= 980 &&
+      c.y >= 65 &&
+      c.y <= 615 &&
+      c.r >= 55 &&
+      c.r <= 220 
+    )
+  })
+
+  pockets.sort((a, b) => b.r -a.r);
+
+  const distinctPockets = [];
+
+  for(const pocket of pockets){
+    const isTooClose = distinctPockets.some(
+      (exisiting) => Math.hypot(exisiting.x - pocket.x, exisiting.y - pockets.y) < 110);
+
+    if(!isTooClose){
+      distinctPockets.push(pocket);
+    }
+    if(distinctPockets.length >= count) break;
+  }
+  return distinctPockets;
+
+  //Keep only pockets whose center sits comfortably inside the pitch touchlines
+  function getCircumcircle(a, b, c){
+    const d= 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+    if(Math.abs(d) < 1e-6 ) return null;
+
+    const aSq = a.x * a.x + a.y * a.y;
+    const bSq = b.x * b.x + b.y * b.y;
+    const cSq = c.x * c.x + c.y * c.y;
+
+    const ux = (aSq * (b.y - c.y) + bSq * (c.y - a.y) + cSq * (a.y - b.y)) / d;
+    const uy = (aSq * (c.x - b.x) + bSq * (a.x - c.x) + cSq * (b.x - a.x)) / d;
+    const r = Math.hypot(a.x - ux, a.y - uy);
+
+    return { x: ux, y: uy, r};
+  }
+
+}

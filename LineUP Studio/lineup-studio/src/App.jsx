@@ -217,22 +217,6 @@ export default function App(){
     };
     });
 
-    const defenseX = rawAvg(defensePlayers);
-    const midfieldX = rawAvg(midfieldPlayers);
-    const attackX = rawAvg(attackPlayers);
-
-    const buildUnitChain = (group) => [...group]
-        .sort((a, b) => a.y - b.y)
-        .map((p) => `${p.x},${p.y}}`)
-        .join(' ')
-        ;
-
-
-    const tacticalChains = [
-        { label: 'DEFENSE', points: buildUnitChain(defensePlayers), color: '#69f0ae', topPlayer: [...defensePlayers].sort((a, b) => a.y - b.y)[0]  },
-        { label: 'MIDFIELD', points: buildUnitChain(midfieldPlayers), color: '#40c4ff', topPlayer: [...midfieldPlayers].sort((a, b) => a.y - b.y)[0] },
-        { label: 'ATTACK', points: buildUnitChain(attackPlayers), color: '#ffab40', topPlayer: [...attackPlayers].sort((a, b) => a.y - b.y)[0] },
-    ];
 
     const selectedPlayer =
             players.find((p) => p.id === selectedPlayerId) ||
@@ -537,7 +521,7 @@ return (
                                 setSelectedPlayerId(player.id);
                             }}
                             onPointerDown={(e) => {
-                                if (!activeTool === 'none') return;
+                                if (activeTool !== 'none') return;
                                 e.stopPropagation();
                                 setSelectedPlayerId(player.id);
                                 setDraggedPlayerID(player.id);
@@ -559,7 +543,7 @@ return (
 
                                 isDragging={draggedPlayerID === player.id}
                                 onPointerDown={(e) => {
-                                    if (!activeTool == 'none') return;
+                                    if (activeTool !== 'none') return;
 
                                     e.stopPropagation();
                                     setDraggedPlayerID(player.id);
