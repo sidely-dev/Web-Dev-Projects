@@ -100,6 +100,8 @@ export function findOpenSpace(points, count = 3){
   return})
   
   .filter((c) => {
+    if (!c) return false;
+
     //Keep only pockets whose center sits comfortably inside the pitch touchlines
     return(
       c!== null && 
@@ -129,6 +131,7 @@ export function findOpenSpace(points, count = 3){
 
   //Keep only pockets whose center sits comfortably inside the pitch touchlines
   function getCircumcircle(a, b, c){
+    if (!a || !b || !c) return null;
     const d= 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
     if(Math.abs(d) < 1e-6 ) return null;
 
