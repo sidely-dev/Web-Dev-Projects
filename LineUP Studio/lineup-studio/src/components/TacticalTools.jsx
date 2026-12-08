@@ -12,7 +12,8 @@ export default function TacticalTools({
     drawingCount = 0,
 }) {
     const overlayItems = [
-        { key: 'openSpaces', label: '◎ Auto Open Spaces' },
+        { key: 'openSpaces', label: '◎ Auto Open Spaces', color: '#f43f5e',
+        desc: 'Largest unguarded pockets', },
 
         {
             key: 'delaunay',
@@ -78,12 +79,6 @@ export default function TacticalTools({
                         const isActive = Boolean(overlays[item.key]);
 
                         return (
-                            <button
-                                type="button"
-                                onClick={() => onToggleOverlay('openSpaces')}
-                                style={getButtonStyle(overlays.openSpaces, '#f43f5e')}
-                            >
-                                ◎ Auto Open Spaces
 
                             <button
                                 key={item.key}
