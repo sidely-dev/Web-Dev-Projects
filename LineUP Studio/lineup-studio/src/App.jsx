@@ -5,7 +5,7 @@ import FormationSelector  from './components/FormationSelector.jsx';
 import TacticalTools from './components/TacticalTools.jsx';
 import PlayerInspector from './components/PlayerInspector.jsx';
 import { KIT_PRESETS } from './data/kits.js';
-import { calculateDelaunayTriangles, findOpenSpaces } from './utils/geometry.js';
+import {  calculateDelaunayTriangles, findOpenSpace } from './utils/geometry.js';
 import { FORMATIONS } from './data/formations.js';
 import './index.css';
 
@@ -216,7 +216,7 @@ export default function App(){
     ? oppPlayers.slice(1)
     : players.slice(1);
     const openSpaces = overlays.openSpaces
-    ? findOpenSpaces(spaceTargetPlayers, 3)
+    ? findOpenSpace(spaceTargetPlayers, 3)
     : [];
  
     const parsedCounts = String(selectedFormation || '4-3-3')

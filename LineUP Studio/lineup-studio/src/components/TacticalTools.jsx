@@ -12,8 +12,11 @@ export default function TacticalTools({
     drawingCount = 0,
 }) {
     const overlayItems = [
-        { key: 'openSpaces', label: '◎ Auto Open Spaces', color: '#f43f5e',
-        desc: 'Largest unguarded pockets', },
+        {   key: 'openSpaces', 
+            label: '◎ Auto Open Spaces', 
+            color: '#f43f5e',
+            desc: 'Largest unguarded pockets', 
+        },
 
         {
             key: 'delaunay',

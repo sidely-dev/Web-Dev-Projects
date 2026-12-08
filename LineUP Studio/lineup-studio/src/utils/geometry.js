@@ -96,7 +96,7 @@ export function findOpenSpace(points, count = 3){
   const triangles = calculateDelaunayTriangles(points);
   if(!triangles.length) return [];
 
-  const pockets = triangles.map((tri) => {const circle = getCircumcircle(tri[0], tri[1], tri[3]) 
+  const pockets = triangles.map((tri) => {const circle = getCircumcircle(tri[0], tri[1], tri[2]) 
   return})
   
   .filter((c) => {
