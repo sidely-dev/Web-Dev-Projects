@@ -77,6 +77,14 @@ export default function TacticalTools({
 
                         return (
                             <button
+                                type="button"
+                                onClick={() => onToggleOverlay('openSpaces')}
+                                style={getButtonStyle(overlays.openSpaces, '#f43f5e')}
+                            >
+                                ◎ Auto Open Spaces
+                            </button>
+
+                            <button
                                 key={item.key}
                                 type="button"
                                 onClick={() => onToggleOverlay?.(item.key)}
@@ -161,6 +169,7 @@ export default function TacticalTools({
                                     {isActive ? 'ON' : 'OFF'}
                                 </span>
                             </button>
+
                         );
                     })}
                 </div>
