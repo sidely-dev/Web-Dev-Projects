@@ -5,6 +5,7 @@ import FormationSelector  from './components/FormationSelector.jsx';
 import TacticalTools from './components/TacticalTools.jsx';
 import PlayerInspector from './components/PlayerInspector.jsx';
 import { KIT_PRESETS } from './data/kits.js';
+import { calculateDelaunayTriangles, findOpenSpaces } from './utils/geometry.js';
 import { FORMATIONS } from './data/formations.js';
 import { calculateDelaunayTriangles } from './utils/geometry.js';
 import './index.css';
@@ -79,6 +80,7 @@ export default function App(){
         delaunay: false,
         halfSpaces: false,
         unitLines: false,
+        openSpaces: false,
         opposition: false,
         ball: true,
     });
@@ -175,6 +177,49 @@ export default function App(){
 
     //CALCUALATE TACTICAL FROM PLAYER POSITIONS
     // Safely split formation string (fallback to if anything unexpected happens)
+    function getUnitLines(squad, formationStr, palette){
+        const counts = String(formationStr || '4-3-3')
+        .split('-')
+        .map(Number)
+        .filter((n) => n > 0);
+
+        let cursor = 1; // Skip goalkeeper at index 0
+        return counts.map((count, idx) => {
+        const group = (squad || []).slice(cursor, cursor + count);
+        cursor += count;
+
+        const sortedGroup = [...group].sort((a, b) => a.y - b.y);
+        const points = sortedGroup.map((p) => `${p.x},${p.y}`).join(' ');
+        const labels = ['DEFENSIVE LINE', 'MIDFIELD LINE', 'ATTACKING LINE'];
+
+        return {
+        label: labels[idx] || `LINE ${idx + 1}`,
+        points,
+        color: palette[idx] || '#ffffff',
+        topPlayer: sortedGroup[0] || null,
+        };
+        });
+    }
+    // Home team chains (Green / Cyan / Amber)
+    const homeUnitLines = getUnitLines(players, selectedFormation, [
+    '#69f0ae',
+    '#40c4ff',
+    '#ffab40',
+    ]);
+
+    // Opposition team chains (Rose / Violet / Coral)
+    const oppUnitLines = overlays.opposition
+    ? getUnitLines(oppPlayers, oppFormation, ['#fb7185', '#c084fc', '#f97316'])
+    : [];
+
+    // Auto-detect top 3 open spaces (analyzes opposition block when active, else home shape)
+    const spaceTargetPlayers = overlays.opposition
+    ? oppPlayers.slice(1)
+    : players.slice(1);
+    const openSpaces = overlays.openSpaces
+    ? findOpenSpaces(spaceTargetPlayers, 3)
+    : [];
+ 
     const parsedCounts = String(selectedFormation || '4-3-3')
         .split('-')
         .map(Number)
@@ -391,46 +436,89 @@ return (
 
                     {/* 3. FORMATION UNIT LINES */}
                     {overlays.unitLines && (
-                        <g pointerEvents="none">
-                            {unitLinesData.map((unit) => (
-                                <g key={unit.label}>
-                                    {/* Outer glow for broadcast TV contrast */}
-                                        <polyline
-                                        points={unit.points}
-                                        fill="none"
-                                        stroke={unit.color}
-                                        strokeWidth="6"
-                                        strokeOpacity="0.25"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        />
-                                        <polyline
-                                            points={unit.points}
-                                            fill="none"
-                                            stroke={unit.color}
-                                            strokeWidth="3"
-                                            strokeDasharray="8 5"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            />
-                                        {unit.topPlayer && (
-                                        <text
-                                            x={unit.topPlayer.x}
-                                            y={unit.topPlayer.y - 32}
-                                            textAnchor="middle"
-                                            fill={unit.color}
-                                            fontSize="11"
-                                            fontWeight="bold"
-                                            letterSpacing="0.8"
-                                        >
-                                            {unit.label}
-                                        </text>
-                                        )}
-                                </g>
-                            ))}
+                    <g pointerEvents="none">
+                        {[...homeUnitLines, ...oppUnitLines].map((unit, idx) => (
+                        <g key={`${unit.label}-${idx}`}>
+                            <polyline
+                            points={unit.points}
+                            fill="none"
+                            stroke={unit.color}
+                            strokeWidth="6"
+                            strokeOpacity="0.25"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            />
+                            <polyline
+                            points={unit.points}
+                            fill="none"
+                            stroke={unit.color}
+                            strokeWidth="3"
+                            strokeDasharray="8 5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            />
+                            {unit.topPlayer && (
+                            <text
+                                x={unit.topPlayer.x}
+                                y={unit.topPlayer.y - 32}
+                                textAnchor="middle"
+                                fill={unit.color}
+                                fontSize="11"
+                                fontWeight="bold"
+                                letterSpacing="0.8"
+                            >
+                                {unit.label}
+                            </text>
+                            )}
                         </g>
+                        ))}
+                    </g>
                     )}
 
+                    {/* 4C. AUTOMATIC OPEN-SPACE DETECTION POCKETS */}
+                    {overlays.openSpaces && (
+                    <g pointerEvents="none">
+                        {openSpaces.map((space, idx) => {
+                        // Cap visual ring radius so it highlights the pocket cleanly
+                        const displayRadius = Math.min(space.r * 0.65, 78);
+                        return (
+                            <g key={idx}>
+                            {/* Outer dashed tactical radar zone */}
+                            <circle
+                                cx={space.x}
+                                cy={space.y}
+                                r={displayRadius}
+                                fill="rgba(244, 63, 94, 0.16)"
+                                stroke="#fb7185"
+                                strokeWidth="2.5"
+                                strokeDasharray="6 4"
+                            />
+                            {/* Inner target bullseye */}
+                            <circle
+                                cx={space.x}
+                                cy={space.y}
+                                r="6"
+                                fill="#fb7185"
+                                stroke="#ffffff"
+                                strokeWidth="2"
+                            />
+                            {/* Space ranking badge */}
+                            <text
+                                x={space.x}
+                                y={space.y - displayRadius - 8}
+                                textAnchor="middle"
+                                fill="#fda4af"
+                                fontSize="11"
+                                fontWeight="bold"
+                                letterSpacing="0.6"
+                            >
+                                SPACE #{idx + 1}
+                            </text>
+                            </g>
+                        );
+                        })}
+                    </g>
+                    )}
                     {/* 4. DELAUNAY TRIANGULATION */}
                     {overlays.delaunay && (
                         <g pointerEvents="none">
