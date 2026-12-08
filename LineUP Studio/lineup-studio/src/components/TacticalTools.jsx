@@ -12,6 +12,8 @@ export default function TacticalTools({
     drawingCount = 0,
 }) {
     const overlayItems = [
+        { key: 'openSpaces', label: '◎ Auto Open Spaces' },
+
         {
             key: 'delaunay',
             label: 'Triangles',
@@ -82,7 +84,6 @@ export default function TacticalTools({
                                 style={getButtonStyle(overlays.openSpaces, '#f43f5e')}
                             >
                                 ◎ Auto Open Spaces
-                            </button>
 
                             <button
                                 key={item.key}
