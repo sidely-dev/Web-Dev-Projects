@@ -7,7 +7,6 @@ import PlayerInspector from './components/PlayerInspector.jsx';
 import { KIT_PRESETS } from './data/kits.js';
 import { calculateDelaunayTriangles, findOpenSpaces } from './utils/geometry.js';
 import { FORMATIONS } from './data/formations.js';
-import { calculateDelaunayTriangles } from './utils/geometry.js';
 import './index.css';
 
 
