@@ -105,9 +105,28 @@ export default function ReplayBar({
                             Clear
                         </button>
                     )}
-
                 </div>
+            </div>
 
+            {/*Timeline Scrubnbber */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px'}}>
+
+                <span style={{ fontSize: '11px', minWidth: '58px', color: '#94a3b8'}}> 
+                    Phase {keyFrames.length === 0 ? 0: Math.floor(currentTime) + 1} / {keyFrames.length}
+                </span>
+
+                <input
+                    type='range'
+                    min={0}
+                    max={maxTime}
+                    step={0.01}
+                    value={currentTime}
+                    disabled={keyFrames.length < 2}
+                    onChange={(e) => onScrub(Number(e.target.value))}
+                    style={{
+                        flex: 1, accentColor: '#3b82f6', cursor: keyFrames.length < 2 ? 'not-allowed' : 'pointer',
+                    }}
+                />
 
             </div>
 
