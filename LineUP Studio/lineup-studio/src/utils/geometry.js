@@ -106,11 +106,11 @@ export function findOpenSpace(points, count = 3){
     return(
       c!== null && 
       c.x >= 70 &&
-      c.x <= 980 &&
-      c.y >= 65 &&
-      c.y <= 615 &&
-      c.r >= 55 &&
-      c.r <= 220 
+      c.x <= 1000 &&
+      c.y >= 45 &&
+      c.y <= 635 &&
+      c.r >= 45 &&
+      c.r <= 350 
     )
   })
 
