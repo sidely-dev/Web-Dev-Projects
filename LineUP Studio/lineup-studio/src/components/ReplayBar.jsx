@@ -79,6 +79,33 @@ export default function ReplayBar({
                         {isPlaying ? '⏸ Pause' : '▶ Play'}
                     </button>
 
+                    {/*Playback Selector */}
+                    <select
+                        value={playBackSpeed}
+                        onChange={(e) => onChangeSpeed(Number(e.target.value))}
+                        style={{
+                            padding: '6px 8px', borderRadius: '8px', border: '1px solid #334155', backgroundColor: '#0f172a',
+                            color: '#cbd5e1', fontSize: '12px', cursor: 'pointer',
+                        }}
+                    >
+                        <option value={0.5}>0.5x slow speed</option>
+                        <option value={1}>1.0x Normal speed</option>
+                        <option value={1.5}>1.5x Fast</option>
+                    </select>
+
+                    {keyFrames.length > 0 && (
+                        <button
+                            type='button'
+                            onClick={onClearFrame}    
+                            style={{
+                                padding: '7px 10px', borderRadius: '8px', border: '1px solid #475569',
+                                backgroundColor: 'transparent', color: '#94a3b8', fontSize: '12px', cursor: 'pointer' 
+                            }}
+                        >
+                            Clear
+                        </button>
+                    )}
+
                 </div>
 
 
