@@ -39,7 +39,48 @@ export default function ReplayBar({
                     </span>
                 </div>
 
-                
+
+                {/*Playback & Capture Buttons */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', }}>
+                    <button
+                        type="button"
+                        onClick= {onCaptureFrame}
+                        style={{
+                            padding: '7px 12px', borderRadius: '8px', border: '1px solid #10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#34d399', fontSize: '12px', 
+                            fontWeight: '700', cursor: 'pointer',
+                        }}
+                    >
+                        + Capture Frame
+                    </button>
+                    <button
+                        type='button'
+                        onClick={onRewind}
+                        style={{
+                            padding: '7px 12px', borderRadius: '8px', border: '1px solid #10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.15)', color: keyFrames.length < 2 ? '#475569' : '#e2e8f0', 
+                            fontSize: '12px', 
+                            fontWeight: '700', cursor: keyFrames.length > 2 ? 'not-allowed' : 'pointer',
+                        }}
+                    >
+                        ⏮ Rewind
+                    </button>
+
+                    <button
+                        type='button'
+                        onClick={onTogglePlay}
+                        style={{
+                            padding: '7px 12px', borderRadius: '8px', border: '1px solid #10b981',
+                            backgroundColor: keyframes.length < 2 ? '#1e293b' : '#3b82f6',
+                            color: keyFrames.length < 2 ? '#475569' : '#ffffff', fontSize: '12px', 
+                            fontWeight: '700', cursor: keyFrames.length > 2 ? 'not-allowed' : 'pointer',
+                        }}
+                    >
+                        {isPlaying ? '⏸ Pause' : '▶ Play'}
+                    </button>
+
+                </div>
+
 
             </div>
 
