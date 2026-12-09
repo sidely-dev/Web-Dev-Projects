@@ -29,8 +29,17 @@ export default function ReplayBar({
                     <span className="section-label" style={{ marginBottom: '0px'}}>
                         Tactical Replay Studio
                     </span>
-
+                    <span
+                        styel={{
+                            fontSize: '11px', padding: '2px 8px', borderRadius: '99px', backgroundColor: '#0f172a',
+                            borderRadius: '1px solid #334155',color: '#94a3b8',
+                        }}
+                    >
+                        {keyFrames.length} {keyFrames.length == 1 ? 'Frame' : 'Frames'}
+                    </span>
                 </div>
+
+                
 
             </div>
 
